@@ -1,4 +1,10 @@
-export function formatBoardPostDate(createdAt) {
+type FormattedDateTime = {
+  date: string;
+  dateTime: string;
+  time: string;
+};
+
+export function formatBoardPostDate(createdAt: string): string {
   const date = new Date(createdAt);
 
   if (Number.isNaN(date.getTime())) {
@@ -12,7 +18,7 @@ export function formatBoardPostDate(createdAt) {
   }).format(date);
 }
 
-export function formatPostDetailDateTime(createdAt) {
+export function formatPostDetailDateTime(createdAt: string): FormattedDateTime {
   const date = new Date(createdAt);
 
   if (Number.isNaN(date.getTime())) {
@@ -38,7 +44,7 @@ export function formatPostDetailDateTime(createdAt) {
   };
 }
 
-export function formatCommentDateTime(createdAt) {
+export function formatCommentDateTime(createdAt: string): FormattedDateTime {
   const date = new Date(createdAt);
 
   if (Number.isNaN(date.getTime())) {
