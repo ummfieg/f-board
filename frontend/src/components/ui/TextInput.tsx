@@ -1,3 +1,12 @@
+import { ReactNode } from "react";
+import type { InputHTMLAttributes } from "react";
+
+interface TextInputProps extends InputHTMLAttributes<HTMLInputElement> {
+  rightElement?: ReactNode;
+  tone?: keyof typeof borderClassNames;
+  variant?: keyof typeof variantClassNames;
+}
+
 const variantClassNames = {
   box: "h-10 rounded-md border border-gray-300 px-4 text-sm placeholder:text-gray-300 focus:border-black",
   group:
@@ -18,7 +27,7 @@ function TextInput({
   tone = "default",
   variant = "box",
   ...props
-}) {
+}: TextInputProps) {
   const inputClassName = [
     "w-full outline-none transition-colors",
     variantClassNames[variant],
