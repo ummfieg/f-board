@@ -85,37 +85,27 @@ function Board({ user }) {
 
   const handleSearchChange = (event) => {
     setSearchInput(event.target.value);
-    setIsLoadingPosts(true);
-    setPostsErrorMessage("");
   };
 
   const handleClearSearch = () => {
     setSearchInput("");
     updateBoardSearchParams({ page: 1, search: "" }, { replace: true });
-    setIsLoadingPosts(true);
-    setPostsErrorMessage("");
   };
 
   const handlePreviousPage = () => {
     if (!isFirstPage) {
       updateBoardSearchParams({ page: currentPage - 1 });
-      setIsLoadingPosts(true);
-      setPostsErrorMessage("");
     }
   };
 
   const handleNextPage = () => {
     if (!isLastPage) {
       updateBoardSearchParams({ page: currentPage + 1 });
-      setIsLoadingPosts(true);
-      setPostsErrorMessage("");
     }
   };
 
   const handleSelectPage = (pageNumber) => {
     updateBoardSearchParams({ page: pageNumber });
-    setIsLoadingPosts(true);
-    setPostsErrorMessage("");
   };
 
   const handleWriteClick = () => {
@@ -153,6 +143,9 @@ function Board({ user }) {
 
   useEffect(() => {
     let isMounted = true;
+
+    setIsLoadingPosts(true);
+    setPostsErrorMessage("");
 
     getPosts({
       page: currentPage,
