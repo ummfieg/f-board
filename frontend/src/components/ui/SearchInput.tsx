@@ -1,6 +1,13 @@
 import { MagnifyingGlassIcon, XMarkIcon } from "../icons";
 import IconButton from "./IconButton";
 import TextInput from "./TextInput";
+import type { InputHTMLAttributes } from "react";
+
+interface SearchInputProps extends InputHTMLAttributes<HTMLInputElement> {
+  ariaLabel: string;
+  onClear(): void;
+  value: string;
+}
 
 function SearchInput({
   ariaLabel,
@@ -8,7 +15,7 @@ function SearchInput({
   onClear,
   value,
   ...props
-}) {
+}: SearchInputProps) {
   return (
     <label className={["relative block", className].join(" ")}>
       <span className="sr-only">{ariaLabel}</span>
